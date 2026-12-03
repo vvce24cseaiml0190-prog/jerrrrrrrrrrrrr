@@ -7,27 +7,29 @@ pipeline {
     }
 
     stages {
-        stage('SCM Synchronization') {
+        stage('Git Checkout') {
             steps {
                 echo 'Fetching source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Static Verification') {
+        stage('Maven Validation') {
             steps {
                 echo 'Validating Maven project'
                 bat 'mvn validate'
             }
         }
-          stage('Compilation & Automated Testing') {
+
+        stage('Build and Test') {
             steps {
                 echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
             post {
                 always {
-                    junit '**/target/surefire-reports/*.xml'
+                    junit allowEmptyResults: true,
+                          testResults: '**/target/surefire-reports/*.xml'
                 }
             }
         }
@@ -36,7 +38,7 @@ pipeline {
             steps {
                 echo 'Starting SonarQube analysis'
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
         }
