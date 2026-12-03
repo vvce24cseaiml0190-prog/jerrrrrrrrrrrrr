@@ -7,6 +7,12 @@
     <groupId>com.example</groupId>
     <artifactId>simplecalculator</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <version>5.10.2</version>
+    <scope>test</scope>
+</dependency>
 
     <properties>
         <!-- Java Version -->
